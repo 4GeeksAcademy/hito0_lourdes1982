@@ -14,7 +14,7 @@ _Estas instrucciones tambien estan disponibles en [espanol](./README.es.md)._
 This repository is the **starter template** for transversal projects. You will work on real company scenarios (Brasaland, TrackFlow, Nexova), building deliverables that map to course milestones (Web, Programming, Backend, Telemetry, RAG, Agents, Workflows, Real-time).
 
 - Create a template from this repository.
-- Replace the placeholder `CONTEXT.md` with your assigned company context.
+- Review the available company briefings and context files before starting work.
 - Use `skills/` and the directory-level `README.md` files as working guidance.
 
 ---
@@ -23,7 +23,7 @@ This repository is the **starter template** for transversal projects. You will w
 
 1. **Use this repository as a template** and create your own project repo.
 2. **Clone** your repository (or open it in Codespaces).
-3. **Replace** `CONTEXT.md` with the full context for your assigned company.
+3. **Read** the briefing and context files relevant to your assigned company.
 4. **Read this folder guide** and open the `README.md` of the folder you are working in.
 5. **Start implementing** in the right folder — do not dump everything in the root.
 6. **Document** what you add: each new app, service, agent, or pipeline gets a subfolder + README.
@@ -51,13 +51,29 @@ You are building **one company** across many milestones and projects. Each top-l
 
 ## Current status of the template
 
-> 💡 This repository currently provides a **base folder structure and documentation skeleton** only. It does not include runnable apps or global scripts yet.
+> 💡 This repository provides a **base monorepo template** and a static Brasaland website currently under development in `uis/website/`. It does not include a root workspace runner or global scripts.
 >
-> - `CONTEXT.md` is a placeholder and must be replaced with your assigned company context.
-> - There is no root `AGENTS.md` yet.
+> - `BRIEFING*` and `CONTEXT*` contain company source material; consult the relevant files and preserve their distinctions between facts, proposals, and open questions.
+> - The root `AGENTS.md` documents repository-specific instructions for coding agents.
+> - [`uis/website/README.md`](./uis/website/README.md) documents the website's scope, technology, local run command, and image attribution.
 > - Shared package metadata exists in `packages/shared/package.json` (`@repo/shared-types`), but no workspace runner is configured at root.
 
 ---
+
+## Brasaland public website
+
+The public website project is in [`uis/website/`](./uis/website/). From the repository root, start its local server with:
+
+```bash
+npx http-server uis/website -p 3000 -a 0.0.0.0
+```
+
+In Codespaces, open the **Ports** panel and use port 3000 to open the forwarded site. Set the port visibility to **Public** when external access is needed.
+
+- [Public landing page](https://verbose-chainsaw-77pvwwjvw47vh7x7-3000.app.github.dev/)
+- [Public contact form](https://verbose-chainsaw-77pvwwjvw47vh7x7-3000.app.github.dev/application.html)
+
+See [`uis/website/README.md`](./uis/website/README.md) for the website's pages, behavior, verification record, and known limitations.
 
 ## Folder guide — what goes where
 
