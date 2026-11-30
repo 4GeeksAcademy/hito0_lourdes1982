@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Contacta con Brasaland como cliente o empresa, o expresa tu interés laboral."
+    />
+    <meta name="theme-color" content="#191b18" />
+    <title>Contacto | Brasaland</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="validation.js" defer></script>
+  </head>
+  <body class="bg-[#f3efe6] font-sans text-[#20211d] antialiased">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-3 focus:text-[#20211d] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#b43c22]"
+      href="#contenido"
+    >
+      Saltar al contenido
+    </a>
+
+    <header class="bg-[#191b18] text-white">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12"
+      >
+        <a
+          class="w-fit rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f08b62]"
+          href="index.html"
+          aria-label="Brasaland, inicio"
+        >
+          <span class="block font-serif text-2xl leading-none">Brasaland</span>
+          <span class="mt-1 block text-xs text-[#e2b27a]">Cocina a la brasa</span>
+        </a>
+        <nav aria-label="Navegación principal">
+          <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <li>
+              <a
+                class="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f08b62]"
+                href="index.html"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a
+                class="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f08b62]"
+                href="index.html#esencia"
+                >Nuestra esencia</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="mx-auto max-w-4xl px-5 py-12 sm:px-8 md:py-20">
+      <div class="max-w-2xl">
+        <p class="text-sm font-bold uppercase text-[#8d351f]">Contacto</p>
+        <h1 class="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
+          Hablemos de Brasaland.
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-[#4c4a43]">
+          Elige el tipo de consulta para mostrar las preguntas correspondientes.
+        </p>
+      </div>
+
+      <p
+        id="local-only-notice"
+        class="mt-8 border-l-4 border-[#8d351f] bg-white px-5 py-4 leading-relaxed"
+        role="note"
+      >
+        Este formulario valida la información en tu navegador. No envía ni almacena tus datos y Brasaland no recibirá esta consulta.
+      </p>
+
+      <noscript>
+        <p class="mt-5 border-2 border-[#8d351f] bg-white p-4 font-semibold">
+          Activa JavaScript para elegir un recorrido y validar el formulario. Ningún dato se enviará.
+        </p>
+      </noscript>
+
+      <fieldset class="mt-10 border-t border-[#bdb5a8] pt-6">
+        <legend class="px-1 font-serif text-2xl">Quiero contactar como</legend>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <label
+            class="flex min-h-14 cursor-pointer items-center gap-3 border border-[#8d897f] bg-white px-4 py-3 has-[:checked]:border-[#8d351f] has-[:checked]:outline has-[:checked]:outline-2 has-[:checked]:outline-[#8d351f]"
+            for="audience-customer"
+          >
+            <input
+              id="audience-customer"
+              name="audience"
+              type="radio"
+              value="clientes"
+              checked
+              required
+              aria-controls="customer-panel"
+              class="size-5 accent-[#8d351f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+            />
+            <span class="font-semibold">Soy cliente o quiero conocer Brasaland</span>
+          </label>
+          <label
+            class="flex min-h-14 cursor-pointer items-center gap-3 border border-[#8d897f] bg-white px-4 py-3 has-[:checked]:border-[#8d351f] has-[:checked]:outline has-[:checked]:outline-2 has-[:checked]:outline-[#8d351f]"
+            for="audience-company"
+          >
+            <input
+              id="audience-company"
+              name="audience"
+              type="radio"
+              value="empresa"
+              aria-controls="company-panel"
+              class="size-5 accent-[#8d351f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+            />
+            <span class="font-semibold">Soy una empresa o quiero trabajar en Brasaland</span>
+          </label>
+        </div>
+      </fieldset>
+      <p id="dynamic-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <section id="customer-panel" class="mt-12" aria-labelledby="customer-title">
+        <h2 id="customer-title" class="font-serif text-3xl">Formulario de clientes</h2>
+        <p class="mt-3 leading-relaxed text-[#4c4a43]">
+          Para consultas sobre Brasaland, el programa de fidelización, los pedidos digitales u otro tema.
+        </p>
+        <form
+          id="customer-form"
+          class="mt-8 space-y-8"
+          novalidate
+          aria-describedby="local-only-notice"
+        >
+          <fieldset class="space-y-5 border-t border-[#bdb5a8] pt-5">
+            <legend class="px-1 font-serif text-xl">Tus datos</legend>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label class="block font-semibold" for="customer-name">Nombre <span>(obligatorio)</span></label>
+                <input
+                  id="customer-name"
+                  name="customerName"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                  aria-describedby="customer-name-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="customer-name-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-semibold" for="customer-email">Correo electrónico <span>(obligatorio)</span></label>
+                <input
+                  id="customer-email"
+                  name="customerEmail"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                  aria-describedby="customer-email-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="customer-email-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="customer-country">País <span>(opcional)</span></label>
+                <input
+                  id="customer-country"
+                  name="customerCountry"
+                  type="text"
+                  autocomplete="country-name"
+                  maxlength="100"
+                  aria-describedby="customer-country-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="customer-country-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="customer-city">Ciudad <span>(opcional)</span></label>
+                <input
+                  id="customer-city"
+                  name="customerCity"
+                  type="text"
+                  autocomplete="address-level2"
+                  maxlength="100"
+                  aria-describedby="customer-city-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="customer-city-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-5 border-t border-[#bdb5a8] pt-5">
+            <legend class="px-1 font-serif text-xl">Tu consulta</legend>
+            <div>
+              <label class="block font-semibold" for="customer-reason">Motivo de contacto <span>(obligatorio)</span></label>
+              <select
+                id="customer-reason"
+                name="customerReason"
+                required
+                aria-describedby="customer-reason-error"
+                class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              >
+                <option value="">Selecciona un motivo</option>
+                <option value="programa-fidelizacion">Programa de fidelización</option>
+                <option value="pedidos-digitales">Pedidos digitales</option>
+                <option value="otra-consulta">Otra consulta</option>
+              </select>
+              <p id="customer-reason-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+            <div>
+              <label class="block font-semibold" for="customer-message">Mensaje <span>(obligatorio)</span></label>
+              <textarea
+                id="customer-message"
+                name="customerMessage"
+                rows="5"
+                maxlength="1500"
+                required
+                aria-describedby="customer-message-error"
+                class="mt-2 min-h-36 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              ></textarea>
+              <p id="customer-message-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <div id="customer-error-summary" class="border-l-4 border-[#9b2f1e] bg-white p-4 text-[#722416]" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
+          <p id="customer-success" class="border-l-4 border-[#405542] bg-white p-4 font-semibold" role="status" aria-live="polite" hidden>
+            Validación local correcta. Tus datos no se han enviado ni guardado.
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <button
+              class="min-h-12 rounded-sm bg-[#8d351f] px-6 py-3 font-semibold text-white hover:bg-[#6e2b1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8d351f] disabled:cursor-not-allowed disabled:opacity-60"
+              type="submit"
+              disabled
+            >
+              Validar formulario
+            </button>
+            <button
+              class="min-h-12 rounded-sm border border-[#5f5b52] px-6 py-3 font-semibold hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8d351f] disabled:cursor-not-allowed disabled:opacity-60"
+              type="reset"
+              disabled
+            >
+              Limpiar formulario
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="company-panel" class="mt-12" aria-labelledby="company-title" hidden>
+        <h2 id="company-title" class="font-serif text-3xl">Formulario de empresa</h2>
+        <p class="mt-3 leading-relaxed text-[#4c4a43]">
+          Elige el recorrido que mejor describe tu consulta.
+        </p>
+        <form
+          id="company-form"
+          class="mt-8 space-y-8"
+          novalidate
+          aria-describedby="local-only-notice"
+        >
+          <fieldset class="border-t border-[#bdb5a8] pt-5" aria-describedby="company-route-error">
+            <legend class="px-1 font-serif text-xl">Tipo de recorrido <span>(obligatorio)</span></legend>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <label
+                class="flex min-h-14 cursor-pointer items-center gap-3 border border-[#8d897f] bg-white px-4 py-3 has-[:checked]:border-[#8d351f] has-[:checked]:outline has-[:checked]:outline-2 has-[:checked]:outline-[#8d351f]"
+                for="company-route-commercial"
+              >
+                <input
+                  id="company-route-commercial"
+                  name="companyRoute"
+                  type="radio"
+                  value="comercial"
+                  required
+                  aria-controls="commercial-fields"
+                  class="size-5 accent-[#8d351f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <span class="font-semibold">Comercial</span>
+              </label>
+              <label
+                class="flex min-h-14 cursor-pointer items-center gap-3 border border-[#8d897f] bg-white px-4 py-3 has-[:checked]:border-[#8d351f] has-[:checked]:outline has-[:checked]:outline-2 has-[:checked]:outline-[#8d351f]"
+                for="company-route-employment"
+              >
+                <input
+                  id="company-route-employment"
+                  name="companyRoute"
+                  type="radio"
+                  value="empleo"
+                  aria-controls="employment-fields"
+                  class="size-5 accent-[#8d351f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <span class="font-semibold">Empleo</span>
+              </label>
+            </div>
+            <p id="company-route-error" class="mt-2 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset id="commercial-fields" class="space-y-8 border-t border-[#bdb5a8] pt-5" hidden disabled>
+            <legend class="px-1 font-serif text-xl">Ruta comercial</legend>
+            <fieldset class="space-y-5 border-t border-[#d7d0c3] pt-5">
+              <legend class="px-1 font-serif text-lg">Tipo de consulta y contacto</legend>
+            <div>
+              <label class="block font-semibold" for="commercial-query-type">Tipo de consulta <span>(obligatorio)</span></label>
+              <select
+                id="commercial-query-type"
+                name="commercialQueryType"
+                required
+                aria-describedby="commercial-query-type-error"
+                class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              >
+                <option value="">Selecciona un tipo de consulta</option>
+                <option value="proveedor">Proveedor</option>
+                <option value="colaboracion">Colaboración</option>
+                <option value="oportunidad-de-negocio">Oportunidad de negocio</option>
+              </select>
+              <p id="commercial-query-type-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="block font-semibold" for="commercial-contact-name">Nombre de contacto <span>(obligatorio)</span></label>
+                <input
+                  id="commercial-contact-name"
+                  name="commercialContactName"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                  aria-describedby="commercial-contact-name-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="commercial-contact-name-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="commercial-email">Correo electrónico <span>(obligatorio)</span></label>
+                <input
+                  id="commercial-email"
+                  name="commercialEmail"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                  aria-describedby="commercial-email-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="commercial-email-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="commercial-company">Empresa <span>(opcional)</span></label>
+                <input
+                  id="commercial-company"
+                  name="commercialCompany"
+                  type="text"
+                  autocomplete="organization"
+                  maxlength="150"
+                  aria-describedby="commercial-company-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="commercial-company-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="commercial-phone">Teléfono <span>(opcional)</span></label>
+                <input
+                  id="commercial-phone"
+                  name="commercialPhone"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="25"
+                  aria-describedby="commercial-phone-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="commercial-phone-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+            </div>
+            </fieldset>
+            <fieldset class="space-y-5 border-t border-[#d7d0c3] pt-5">
+              <legend class="px-1 font-serif text-lg">Propuesta</legend>
+            <div>
+              <label class="block font-semibold" for="commercial-market">País o mercado <span>(obligatorio)</span></label>
+              <input
+                id="commercial-market"
+                name="commercialMarket"
+                type="text"
+                maxlength="100"
+                required
+                aria-describedby="commercial-market-error"
+                class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              />
+              <p id="commercial-market-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+            <div>
+              <label class="block font-semibold" for="commercial-description">Descripción de la propuesta <span>(obligatorio)</span></label>
+              <textarea
+                id="commercial-description"
+                name="commercialDescription"
+                rows="5"
+                maxlength="1500"
+                required
+                aria-describedby="commercial-description-error"
+                class="mt-2 min-h-36 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              ></textarea>
+              <p id="commercial-description-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset id="employment-fields" class="space-y-8 border-t border-[#bdb5a8] pt-5" hidden disabled>
+            <legend class="px-1 font-serif text-xl">Ruta de empleo</legend>
+            <p class="leading-relaxed text-[#4c4a43]">
+              Este recorrido expresa interés laboral general; no corresponde a una vacante confirmada.
+            </p>
+            <fieldset class="space-y-5 border-t border-[#d7d0c3] pt-5">
+              <legend class="px-1 font-serif text-lg">Datos de contacto</legend>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="block font-semibold" for="employment-name">Nombre <span>(obligatorio)</span></label>
+                <input
+                  id="employment-name"
+                  name="employmentName"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                  aria-describedby="employment-name-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="employment-name-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="employment-email">Correo electrónico <span>(obligatorio)</span></label>
+                <input
+                  id="employment-email"
+                  name="employmentEmail"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                  aria-describedby="employment-email-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="employment-email-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="employment-phone">Teléfono <span>(opcional)</span></label>
+                <input
+                  id="employment-phone"
+                  name="employmentPhone"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="25"
+                  aria-describedby="employment-phone-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="employment-phone-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+              <div>
+                <label class="block font-semibold" for="employment-location">País o ciudad <span>(obligatorio)</span></label>
+                <input
+                  id="employment-location"
+                  name="employmentLocation"
+                  type="text"
+                  maxlength="100"
+                  required
+                  aria-describedby="employment-location-error"
+                  class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+                />
+                <p id="employment-location-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+              </div>
+            </div>
+            </fieldset>
+            <fieldset class="space-y-5 border-t border-[#d7d0c3] pt-5">
+              <legend class="px-1 font-serif text-lg">Interés laboral</legend>
+            <div>
+              <label class="block font-semibold" for="employment-interest">Área o puesto de interés <span>(obligatorio)</span></label>
+              <input
+                id="employment-interest"
+                name="employmentInterest"
+                type="text"
+                maxlength="120"
+                required
+                aria-describedby="employment-interest-error"
+                class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              />
+              <p id="employment-interest-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+            <div>
+              <label class="block font-semibold" for="employment-experience">Experiencia o presentación <span>(opcional)</span></label>
+              <textarea
+                id="employment-experience"
+                name="employmentExperience"
+                rows="5"
+                maxlength="1500"
+                aria-describedby="employment-experience-error"
+                class="mt-2 min-h-36 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              ></textarea>
+              <p id="employment-experience-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+            <div>
+              <label class="block font-semibold" for="employment-profile">Enlace a perfil profesional o portfolio <span>(opcional)</span></label>
+              <input
+                id="employment-profile"
+                name="employmentProfile"
+                type="url"
+                maxlength="2048"
+                aria-describedby="employment-profile-error"
+                class="mt-2 min-h-12 w-full rounded-sm border border-[#77736b] bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8d351f]"
+              />
+              <p id="employment-profile-error" class="mt-1 text-sm font-semibold text-[#9b2f1e]" aria-live="polite"></p>
+            </div>
+            </fieldset>
+          </fieldset>
+
+          <div id="company-error-summary" class="border-l-4 border-[#9b2f1e] bg-white p-4 text-[#722416]" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
+          <p id="company-success" class="border-l-4 border-[#405542] bg-white p-4 font-semibold" role="status" aria-live="polite" hidden>
+            Validación local correcta. Tus datos no se han enviado ni guardado.
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <button
+              class="min-h-12 rounded-sm bg-[#8d351f] px-6 py-3 font-semibold text-white hover:bg-[#6e2b1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8d351f] disabled:cursor-not-allowed disabled:opacity-60"
+              type="submit"
+              disabled
+            >
+              Validar formulario
+            </button>
+            <button
+              class="min-h-12 rounded-sm border border-[#5f5b52] px-6 py-3 font-semibold hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8d351f] disabled:cursor-not-allowed disabled:opacity-60"
+              type="reset"
+              disabled
+            >
+              Limpiar formulario
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="mt-12 bg-[#191b18] px-5 py-8 text-white sm:px-8 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <a
+          class="w-fit rounded-sm font-serif text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f08b62]"
+          href="index.html"
+        >
+          Brasaland
+        </a>
+        <p class="max-w-2xl text-sm leading-relaxed text-[#f3c28b]">
+          Validación local únicamente. Este formulario no envía consultas ni guarda información.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

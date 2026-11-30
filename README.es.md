@@ -14,7 +14,7 @@ _These instructions are also available in [English](./README.md)._
 Este repositorio es la **plantilla de inicio** para los proyectos transversales. Trabajarás con escenarios de empresas reales (Brasaland, TrackFlow, Nexova) construyendo entregables que se corresponden con los hitos del curso (Web, Programación, Backend, Telemetría, RAG, Agentes, Workflows, Tiempo real).
 
 - Crea una plantilla a partir de este repositorio.
-- Reemplaza el `CONTEXT.md` placeholder por el contexto de tu empresa asignada.
+- Consulta los briefings y archivos de contexto disponibles antes de empezar a trabajar.
 - Usa `skills/` y los `README.md` por carpeta como guía de trabajo.
 
 ---
@@ -23,7 +23,7 @@ Este repositorio es la **plantilla de inicio** para los proyectos transversales.
 
 1. **Usa este repositorio como plantilla** y crea tu propio repo de proyecto.
 2. **Clona** tu repositorio (o ábrelo en Codespaces).
-3. **Reemplaza** `CONTEXT.md` con el contexto completo de tu empresa asignada.
+3. **Lee** los briefings y archivos de contexto relevantes para tu empresa asignada.
 4. **Lee esta guía de carpetas** y abre el `README.md` de la carpeta en la que estés trabajando.
 5. **Empieza a implementar** en la carpeta correcta — no tires todo en la raíz.
 6. **Documenta** lo que añadas: cada app, servicio, agente o pipeline nuevo lleva subcarpeta + README.
@@ -51,10 +51,11 @@ Estás construyendo **una sola empresa** a lo largo de muchos hitos y proyectos.
 
 ## Estado actual de la plantilla
 
-> 💡 Actualmente el repositorio ofrece solo una **estructura base de carpetas y documentación**. Todavía no incluye aplicaciones ejecutables ni scripts globales en la raíz.
+> 💡 Este repositorio ofrece una **plantilla base de monorepo** y un sitio web estático de Brasaland en desarrollo en `uis/website/`. No incluye un runner de workspace ni scripts globales en la raíz.
 >
-> - `CONTEXT.md` es un placeholder y debe sustituirse por el contexto de la empresa asignada.
-> - No existe todavía un `AGENTS.md` en la raíz.
+> - `BRIEFING*` y `CONTEXT*` contienen material fuente de la empresa; consulta los archivos pertinentes y conserva la distinción entre hechos, propuestas y cuestiones pendientes.
+> - El `AGENTS.md` de la raíz documenta las instrucciones del repositorio para agentes de código.
+> - [`uis/website/README.md`](./uis/website/README.md) documenta el alcance, la tecnología, el comando de ejecución local y la atribución de la imagen.
 > - Existe metadata del paquete compartido en `packages/shared/package.json` (`@repo/shared-types`), pero aún no hay runner de workspace en raíz.
 
 ---
