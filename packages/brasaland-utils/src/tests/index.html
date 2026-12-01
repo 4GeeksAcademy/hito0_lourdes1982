@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#f4f6f1" />
+		<title>Pruebas de brasaland-utils</title>
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+		<style>
+			:root {
+				color-scheme: light;
+				--ink: #1d2b27;
+				--muted: #64736d;
+				--line: #dce4dd;
+				--paper: #fbfcf9;
+				--green: #245c49;
+				--lime: #d8ec76;
+			}
+
+			body {
+				color: var(--ink);
+				background-color: #f4f6f1;
+				background-image: linear-gradient(135deg, rgb(36 92 73 / 4%) 25%, transparent 25%),
+					linear-gradient(315deg, rgb(36 92 73 / 4%) 25%, transparent 25%);
+				background-position: 0 0, 14px 14px;
+				background-size: 28px 28px;
+			}
+
+			:focus-visible {
+				outline: 3px solid #a1c83b;
+				outline-offset: 2px;
+			}
+
+			.operation {
+				border-top: 1px solid var(--line);
+				padding-top: 1.15rem;
+			}
+
+			.control {
+				min-height: 2.65rem;
+				width: 100%;
+				border: 1px solid #cbd6ce;
+				border-radius: 0.4rem;
+				background: white;
+				padding: 0.55rem 0.7rem;
+				color: var(--ink);
+			}
+
+			.run-button {
+				min-height: 2.65rem;
+				border-radius: 0.4rem;
+				background: var(--green);
+				padding: 0.55rem 0.9rem;
+				color: white;
+				font-weight: 650;
+			}
+
+			.result {
+				min-height: 2.75rem;
+				overflow-wrap: anywhere;
+				border-left: 3px solid var(--lime);
+				background: #f2f6ec;
+				padding: 0.65rem 0.8rem;
+				color: #34443d;
+				white-space: pre-wrap;
+			}
+		</style>
+	</head>
+	<body class="min-h-screen antialiased">
+		<header class="border-b border-[#dce4dd] bg-[#fbfcf9]/95">
+			<div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
+				<div>
+					<p class="text-xs font-bold uppercase tracking-[0.12em] text-[#527268]">Brasaland · utilidades</p>
+					<h1 class="mt-1 text-2xl font-bold">Banco de pruebas</h1>
+				</div>
+				<span class="rounded-sm bg-[#eaf0e8] px-3 py-1.5 text-xs font-semibold text-[#385a4c]">TypeScript</span>
+			</div>
+		</header>
+
+		<main class="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+			<div class="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-[#cbd6ce] pb-5">
+				<div>
+					<p class="text-sm font-semibold text-[#668074]">Paquete brasaland-utils</p>
+					<h2 class="mt-1 text-xl font-bold">Operaciones disponibles</h2>
+				</div>
+				<p class="text-sm text-[#64736d]" data-demo-status aria-live="polite">Preparando datos de prueba</p>
+			</div>
+
+			<section aria-labelledby="filter-sort-title" class="mb-10">
+				<div class="mb-4 flex items-baseline gap-3">
+					<span class="text-xs font-bold text-[#8b9b42]">01</span>
+					<h2 id="filter-sort-title" class="text-lg font-bold">Filtrado y ordenación</h2>
+				</div>
+				<div class="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+					<form class="operation space-y-3" data-operation="filterMenuItemsByCategory">
+						<h3 class="font-semibold">Filtrar productos por categoría</h3>
+						<label class="block text-sm font-medium" for="menu-category">Categoría</label>
+						<select class="control" id="menu-category" name="category">
+							<option value="Meat">Meat</option>
+							<option value="Side">Side</option>
+							<option value="Beverage">Beverage</option>
+							<option value="Dessert">Dessert</option>
+							<option value="Combo">Combo</option>
+						</select>
+						<button class="run-button" type="submit">Filtrar</button>
+						<div class="result" data-result="filterMenuItemsByCategory" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<form class="operation space-y-3" data-operation="filterSalesByLocation">
+						<h3 class="font-semibold">Filtrar ventas por locación</h3>
+						<label class="block text-sm font-medium" for="sales-location">Locación</label>
+						<select class="control" id="sales-location" name="locationId" required>
+							<option value="">Seleccionar locación</option>
+						</select>
+						<button class="run-button" type="submit">Filtrar</button>
+						<div class="result" data-result="filterSalesByLocation" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<form class="operation space-y-3" data-operation="filterSalesByDateRange">
+						<h3 class="font-semibold">Filtrar ventas por fecha</h3>
+						<div class="grid grid-cols-2 gap-3">
+							<label class="text-sm font-medium">Desde<input class="control mt-1" name="startDate" type="date" required /></label>
+							<label class="text-sm font-medium">Hasta<input class="control mt-1" name="endDate" type="date" required /></label>
+						</div>
+						<button class="run-button" type="submit">Filtrar</button>
+						<div class="result" data-result="filterSalesByDateRange" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<div class="operation space-y-3" data-operation="filterActiveLocations">
+						<h3 class="font-semibold">Locaciones activas</h3>
+						<button class="run-button" type="button">Mostrar activas</button>
+						<div class="result" data-result="filterActiveLocations" aria-live="polite">Sin ejecutar</div>
+					</div>
+
+					<form class="operation space-y-3" data-operation="sortMenuItemsByPrice">
+						<h3 class="font-semibold">Ordenar productos por precio</h3>
+						<div class="grid grid-cols-2 gap-3">
+							<label class="text-sm font-medium">Moneda<select class="control mt-1" name="currency"><option>USD</option><option>COP</option></select></label>
+							<label class="text-sm font-medium">Orden<select class="control mt-1" name="order"><option value="asc">Ascendente</option><option value="desc">Descendente</option></select></label>
+						</div>
+						<button class="run-button" type="submit">Ordenar</button>
+						<div class="result" data-result="sortMenuItemsByPrice" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<form class="operation space-y-3" data-operation="sortLocationsByCapacity">
+						<h3 class="font-semibold">Ordenar locaciones por capacidad</h3>
+						<label class="block text-sm font-medium" for="location-order">Orden</label>
+						<select class="control" id="location-order" name="order"><option value="asc">Ascendente</option><option value="desc">Descendente</option></select>
+						<button class="run-button" type="submit">Ordenar</button>
+						<div class="result" data-result="sortLocationsByCapacity" aria-live="polite">Sin ejecutar</div>
+					</form>
+				</div>
+			</section>
+
+			<section aria-labelledby="search-title" class="mb-10 border-t border-[#cbd6ce] pt-7">
+				<div class="mb-4 flex items-baseline gap-3">
+					<span class="text-xs font-bold text-[#8b9b42]">02</span>
+					<h2 id="search-title" class="text-lg font-bold">Búsqueda</h2>
+				</div>
+				<div class="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+					<form class="operation space-y-3" data-operation="findMenuItemByName">
+						<h3 class="font-semibold">Buscar producto por nombre</h3>
+						<label class="block text-sm font-medium" for="product-name">Nombre exacto</label>
+						<input class="control" id="product-name" name="name" type="search" required />
+						<button class="run-button" type="submit">Buscar</button>
+						<div class="result" data-result="findMenuItemByName" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<form class="operation space-y-3" data-operation="findLocationById">
+						<h3 class="font-semibold">Buscar locación por ID</h3>
+						<label class="block text-sm font-medium" for="location-id">ID de locación</label>
+						<input class="control" id="location-id" name="id" type="search" required />
+						<button class="run-button" type="submit">Buscar</button>
+						<div class="result" data-result="findLocationById" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<form class="operation space-y-3" data-operation="binarySearchLocationByCapacity">
+						<h3 class="font-semibold">Búsqueda binaria por capacidad</h3>
+						<label class="block text-sm font-medium" for="target-capacity">Capacidad de asientos</label>
+						<input class="control" id="target-capacity" name="capacity" type="number" min="1" step="1" required />
+						<button class="run-button" type="submit">Buscar</button>
+						<div class="result" data-result="binarySearchLocationByCapacity" aria-live="polite">Sin ejecutar</div>
+					</form>
+				</div>
+			</section>
+
+			<section aria-labelledby="transform-title" class="mb-10 border-t border-[#cbd6ce] pt-7">
+				<div class="mb-4 flex items-baseline gap-3">
+					<span class="text-xs font-bold text-[#8b9b42]">03</span>
+					<h2 id="transform-title" class="text-lg font-bold">Transformaciones</h2>
+				</div>
+				<div class="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+					<form class="operation space-y-3" data-operation="calculateDailyRevenue">
+						<h3 class="font-semibold">Ingresos diarios</h3>
+						<div class="grid grid-cols-2 gap-3">
+							<label class="text-sm font-medium">Fecha<input class="control mt-1" name="date" type="date" required /></label>
+							<label class="text-sm font-medium">Moneda<select class="control mt-1" name="currency"><option>USD</option><option>COP</option></select></label>
+						</div>
+						<button class="run-button" type="submit">Calcular</button>
+						<div class="result" data-result="calculateDailyRevenue" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<form class="operation space-y-3" data-operation="calculateLocationMargin">
+						<h3 class="font-semibold">Margen por locación</h3>
+						<label class="block text-sm font-medium" for="margin-location">Locación</label>
+						<select class="control" id="margin-location" name="locationId" required><option value="">Seleccionar locación</option></select>
+						<label class="block text-sm font-medium" for="margin-currency">Moneda</label>
+						<select class="control" id="margin-currency" name="currency"><option>USD</option><option>COP</option></select>
+						<button class="run-button" type="submit">Calcular</button>
+						<div class="result" data-result="calculateLocationMargin" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<form class="operation space-y-3" data-operation="convertCurrency">
+						<h3 class="font-semibold">Conversión de moneda</h3>
+						<label class="block text-sm font-medium" for="convert-amount">Importe</label>
+						<input class="control" id="convert-amount" name="amount" type="number" step="any" required />
+						<div class="grid grid-cols-2 gap-3">
+							<label class="text-sm font-medium">Desde<select class="control mt-1" name="fromCurrency"><option>USD</option><option>COP</option></select></label>
+							<label class="text-sm font-medium">Hacia<select class="control mt-1" name="toCurrency"><option>COP</option><option>USD</option></select></label>
+						</div>
+						<button class="run-button" type="submit">Convertir</button>
+						<div class="result" data-result="convertCurrency" aria-live="polite">Sin ejecutar</div>
+					</form>
+				</div>
+			</section>
+
+			<section aria-labelledby="aggregate-title" class="mb-10 border-t border-[#cbd6ce] pt-7">
+				<div class="mb-4 flex items-baseline gap-3">
+					<span class="text-xs font-bold text-[#8b9b42]">04</span>
+					<h2 id="aggregate-title" class="text-lg font-bold">Agregaciones e informes</h2>
+				</div>
+				<div class="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+					<form class="operation space-y-3" data-operation="calculateAverageTicket">
+						<h3 class="font-semibold">Ticket promedio</h3>
+						<label class="block text-sm font-medium" for="ticket-currency">Moneda</label>
+						<select class="control" id="ticket-currency" name="currency"><option>USD</option><option>COP</option></select>
+						<button class="run-button" type="submit">Calcular</button>
+						<div class="result" data-result="calculateAverageTicket" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<div class="operation space-y-3" data-operation="countSalesByPaymentMethod">
+						<h3 class="font-semibold">Ventas por método de pago</h3>
+						<button class="run-button" type="button">Contar ventas</button>
+						<div class="result" data-result="countSalesByPaymentMethod" aria-live="polite">Sin ejecutar</div>
+					</div>
+
+					<form class="operation space-y-3" data-operation="findTopSellingItems">
+						<h3 class="font-semibold">Productos más vendidos</h3>
+						<label class="block text-sm font-medium" for="top-count">Cantidad de productos</label>
+						<input class="control" id="top-count" name="topN" type="number" min="1" step="1" value="3" required />
+						<button class="run-button" type="submit">Generar informe</button>
+						<div class="result" data-result="findTopSellingItems" aria-live="polite">Sin ejecutar</div>
+					</form>
+
+					<div class="operation space-y-3" data-operation="calculateCountryComparison">
+						<h3 class="font-semibold">Comparación por país</h3>
+						<button class="run-button" type="button">Comparar</button>
+						<div class="result" data-result="calculateCountryComparison" aria-live="polite">Sin ejecutar</div>
+					</div>
+				</div>
+			</section>
+
+			<section aria-labelledby="validation-title" class="border-t border-[#cbd6ce] pt-7">
+				<div class="mb-4 flex items-baseline gap-3">
+					<span class="text-xs font-bold text-[#8b9b42]">05</span>
+					<h2 id="validation-title" class="text-lg font-bold">Validaciones</h2>
+				</div>
+				<div class="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+					<div class="operation space-y-3" data-operation="validateMenuItem">
+						<h3 class="font-semibold">Validar productos</h3>
+						<button class="run-button" type="button">Validar productos de prueba</button>
+						<div class="result" data-result="validateMenuItem" aria-live="polite">Sin ejecutar</div>
+					</div>
+					<div class="operation space-y-3" data-operation="validateSaleTransaction">
+						<h3 class="font-semibold">Validar ventas</h3>
+						<button class="run-button" type="button">Validar ventas de prueba</button>
+						<div class="result" data-result="validateSaleTransaction" aria-live="polite">Sin ejecutar</div>
+					</div>
+					<div class="operation space-y-3" data-operation="validateLocation">
+						<h3 class="font-semibold">Validar locaciones</h3>
+						<button class="run-button" type="button">Validar locaciones de prueba</button>
+						<div class="result" data-result="validateLocation" aria-live="polite">Sin ejecutar</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<script type="module" src="./main.js"></script>
+	</body>
+</html>
