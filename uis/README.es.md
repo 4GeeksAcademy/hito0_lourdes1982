@@ -1,15 +1,16 @@
 # Carpeta `uis`
 
-Esta carpeta contiene **todos los proyectos con interfaz de usuario** para el proyecto transversal de AI Engineering de la compañía — por ejemplo: un sitio web público, un frontend de panel de administración, una interfaz de ecommerce, portales para clientes, aplicaciones Streamlit/Gradio u otras herramientas sólo-frontend.
+Esta carpeta contiene las aplicaciones de Brasaland con interfaz de usuario. Cada aplicación tiene su propio alcance y README; este documento sirve como catálogo y guía común de ubicación.
 
-Los dos proyectos principales que se almacenan aquí son:
+## Aplicaciones
 
-- **`website`** — la presencia web pública de la compañía.
-- **`backoffice`** — la aplicación interna de administración. Es el lugar ideal para desarrollar múltiples soluciones dentro de un mismo proyecto: autenticación, gestión de personas, gestión de operaciones, comunicación interna y otras capacidades de back-office.
+- [`website/`](./website/): sitio web público estático de Brasaland. Su [README](./website/README.md) describe páginas, comportamiento, validación e instrucciones para ejecutarlo localmente.
+- [`talent-pipeline-tracker/`](./talent-pipeline-tracker/): aplicación Next.js con App Router existente para el ejercicio de gestión de candidaturas de People & Talent. Consulta su [README](./talent-pipeline-tracker/README.md) y el [briefing funcional](../BRIEFING-people%26talent.es.md).
 
-Organiza `uis/` por **distintas áreas de la compañía** — cada subcarpeta agrupa un ámbito diferente (por ejemplo, web pública frente a operaciones internas) e incluye su propia documentación técnica y funcional.
+## Ubicación
 
-- **Propósito principal**: centralizar en un único lugar todas las aplicaciones frontend que dan soporte a los casos de uso de la compañía.
-- **Recomendación**: documenta en este archivo (o en sub-READMEs) las aplicaciones que vayas añadiendo, su objetivo, tecnología usada y cómo ejecutarlas.
+Las interfaces se ubican en `uis/` y se organizan por ámbito de aplicación. La ubicación `backoffice` mencionada en guías antiguas de la plantilla es un ejemplo general; no es una aplicación existente ni un requisito para crear otra. Talent Pipeline Tracker continúa en su directorio actual; no se debe duplicar su configuración en otro frontend.
 
-> _These instructions are also available in [English](./README.md)._
+Cada README de aplicación debe identificar su finalidad, tecnología, comandos, dependencias de API o datos y enlaces a los requisitos de referencia. El [README raíz](../README.es.md) indexa la estructura general y las relaciones entre documentos.
+
+> _English version: [README.md](./README.md)._
