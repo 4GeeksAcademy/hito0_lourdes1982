@@ -34,16 +34,16 @@ This repository is the **starter template** for transversal projects. You will w
 
 You are building **one company** across many milestones and projects. Each top-level folder has a **single responsibility** — like a real engineering team repo.
 
-| Layer               | Folders                           | What lives here                                                  |
-| ------------------- | --------------------------------- | ---------------------------------------------------------------- |
-| **Company context** | `CONTEXT.md`                      | Domain facts, field names, constraints for your assigned company |
-| **User-facing**     | `uis/`, `services/`               | Frontends and backends users (or operators) interact with        |
-| **Data**            | `data/`                           | Raw files, pipelines, processed datasets, evaluation sets        |
-| **AI**              | `agents/`, `skills/`, `mcps/`     | Agents, reusable agent capabilities, MCP tool servers            |
-| **Automation**      | `workflows/`                      | n8n flows and cross-system orchestration                         |
-| **Reuse**           | `packages/`, `shared/`            | Shared types, SDKs, schemas, templates                           |
-| **Operations**      | `infra/`, `scripts/`, `internal/` | Docker, deploy configs, one-off scripts, internal CLIs           |
-| **Documentation**   | `docs/`                           | Architecture, decisions, conventions for the whole repo          |
+| Layer               | Folders                           | What lives here                                           |
+| ------------------- | --------------------------------- | --------------------------------------------------------- |
+| **Company context** | `CONTEXT.es.md`, `CONTEXT.md`     | Brasaland's corporate background in Spanish and English   |
+| **User-facing**     | `uis/`, `services/`               | Frontends and backends users (or operators) interact with |
+| **Data**            | `data/`                           | Raw files, pipelines, processed datasets, evaluation sets |
+| **AI**              | `agents/`, `skills/`, `mcps/`     | Agents, reusable agent capabilities, MCP tool servers     |
+| **Automation**      | `workflows/`                      | n8n flows and cross-system orchestration                  |
+| **Reuse**           | `packages/`, `shared/`            | Shared types, SDKs, schemas, templates                    |
+| **Operations**      | `infra/`, `scripts/`, `internal/` | Docker, deploy configs, one-off scripts, internal CLIs    |
+| **Documentation**   | `docs/`                           | Architecture, decisions, conventions for the whole repo   |
 
 **Rule of thumb:** if it has a UI → `uis/`. If it exposes an API or runs in the background → `services/`. If it moves or transforms data → `data/`. If an AI model does the work → `agents/` (+ `skills/` or `mcps/` as needed).
 
@@ -51,12 +51,35 @@ You are building **one company** across many milestones and projects. Each top-l
 
 ## Current status of the template
 
-> 💡 This repository provides a **base monorepo template** and a static Brasaland website currently under development in `uis/website/`. It does not include a root workspace runner or global scripts.
+> This repository contains the Brasaland company context, milestone-specific project briefs, a static public website, a Next.js App Router application for the Talent Pipeline Tracker, and shared utility packages. It does not include a root workspace runner or global scripts.
 >
 > - `BRIEFING*` and `CONTEXT*` contain company source material; consult the relevant files and preserve their distinctions between facts, proposals, and open questions.
 > - The root `AGENTS.md` documents repository-specific instructions for coding agents.
 > - [`uis/website/README.md`](./uis/website/README.md) documents the website's scope, technology, local run command, and image attribution.
+> - [`uis/talent-pipeline-tracker/README.md`](./uis/talent-pipeline-tracker/README.md) documents the internal candidate-management application and links to its functional briefing.
 > - Shared package metadata exists in `packages/shared/package.json` (`@repo/shared-types`), but no workspace runner is configured at root.
+
+## Documentation index
+
+Use the documents below according to their scope. The company context describes Brasaland; project briefs describe specific milestones and are not replacements for that context.
+
+| Document                                                                                           | Purpose and relationship                                                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`CONTEXT.es.md`](./CONTEXT.es.md) / [`CONTEXT.md`](./CONTEXT.md)                                  | Corporate identity, history, departments, people, responsibilities, and company-wide context. The Spanish document is the working reference for this project; the English version is its companion translation. |
+| [`BRIEFING-people&talent.es.md`](./BRIEFING-people%26talent.es.md)                                 | Functional and technical requirements for the People & Talent candidate-management tool. It uses the corporate context and the academy API contract.                                                            |
+| [`uis/talent-pipeline-tracker/specs.md`](./uis/talent-pipeline-tracker/specs.md)                   | Application-level functional and technical specification with verifiable acceptance criteria; derives requirements from the briefing without redefining the API contract.                                       |
+| [`uis/talent-pipeline-tracker/README.md`](./uis/talent-pipeline-tracker/README.md)                 | Application-specific status, technology, commands, API reference, and links to the functional briefing.                                                                                                         |
+| [`uis/talent-pipeline-tracker/planning/plan.md`](./uis/talent-pipeline-tracker/planning/plan.md)   | Approved implementation sequence and execution constraints for the tracker.                                                                                                                                     |
+| [`uis/talent-pipeline-tracker/planning/tasks.md`](./uis/talent-pipeline-tracker/planning/tasks.md) | Individual implementation tasks, acceptance criteria, dependencies, checks, and approval tracking.                                                                                                              |
+| [`BRIEFING.md`](./BRIEFING.md)                                                                     | Earlier Hito 2 assignment for Operations and Felipe Guerrero, including TypeScript models and utility requirements. Historical milestone material, not the Talent Tracker specification.                        |
+| [`BRIEFING.en.md`](./BRIEFING.en.md)                                                               | English company briefing retained as Academy source material; overlaps substantially with the English corporate context.                                                                                        |
+| [`CONTEXT-Brasaland-briefing.es.md`](./CONTEXT-Brasaland-briefing.es.md)                           | Personal company-selection rationale and a proposed Procurement automation agent. This is a proposal, not an approved company priority or current product requirement.                                          |
+| [`memory-bank/projectbrief.md`](./memory-bank/projectbrief.md)                                     | Concise derived business summary that distinguishes sourced facts, stated priorities, proposals, and open questions.                                                                                            |
+| [`memory-bank/techContext.md`](./memory-bank/techContext.md)                                       | Repository conventions and recorded technical context; verify its claims against the current tree when they may have changed.                                                                                   |
+| [`memory-bank/progress.md`](./memory-bank/progress.md)                                             | Status log for prior work; not a source of product requirements or approved architecture.                                                                                                                       |
+| [`docs/README.md`](./docs/README.md)                                                               | Scope of cross-cutting architecture and team documentation.                                                                                                                                                     |
+
+For UI conventions and the application catalogue, see [`uis/README.md`](./uis/README.md). For the public site, see [`uis/website/README.md`](./uis/website/README.md). For package conventions and the existing Brasaland operations utilities, see [`packages/README.md`](./packages/README.md) and [`packages/brasaland-utils/README.md`](./packages/brasaland-utils/README.md).
 
 ---
 
@@ -81,11 +104,13 @@ Read the linked `README.md` inside each folder before you start coding there.
 
 ### Root files
 
-| Path                         | Purpose                                                                   | What you do here                                                                                              |
-| ---------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`CONTEXT.md`](./CONTEXT.md) | Single source of truth for your company (Brasaland, TrackFlow, or Nexova) | **First step:** copy your assigned company briefing here so every app, agent, and prompt uses the same domain |
-| `docker-compose.yml`         | Local dev orchestration for the whole stack                               | Keep at repo root — wires `services/`, databases, and other containers from one place                         |
-| `README.md` / `README.es.md` | This guide                                                                | Orientation — you are here                                                                                    |
+| Path                                                                                                                                           | Purpose                                                                     | What you do here                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [`CONTEXT.es.md`](./CONTEXT.es.md) / [`CONTEXT.md`](./CONTEXT.md)                                                                              | Brasaland corporate context in Spanish and English                          | Use as company background; do not merge milestone-specific requirements or personal proposals into it |
+| [`BRIEFING-people&talent.es.md`](./BRIEFING-people%26talent.es.md)                                                                             | People & Talent functional scope                                            | Source of requirements for the Talent Pipeline Tracker                                                |
+| [`BRIEFING.md`](./BRIEFING.md), [`BRIEFING.en.md`](./BRIEFING.en.md), [`CONTEXT-Brasaland-briefing.es.md`](./CONTEXT-Brasaland-briefing.es.md) | Previous milestone material, English source material, and personal proposal | Retain their distinct purposes; see the documentation index above                                     |
+| `docker-compose.yml`                                                                                                                           | Local dev orchestration for the whole stack                                 | Keep at repo root — wires `services/`, databases, and other containers from one place                 |
+| `README.md` / `README.es.md`                                                                                                                   | This guide                                                                  | Orientation — you are here                                                                            |
 
 ### `uis/` — user interfaces
 
@@ -285,7 +310,7 @@ Is it a CLI tool with its own package?     → internal/
 ```text
 ai-engineering-company-project-monorepo/
 ├── README.md / README.es.md   # This guide
-├── CONTEXT.md                 # ← Replace with your company briefing
+├── CONTEXT.es.md / CONTEXT.md # Brasaland corporate context (Spanish / English)
 ├── docker-compose.yml         # ← Local dev orchestration (repo root)
 ├── uis/                       # Frontends (website, backoffice, dashboards)
 ├── services/                  # Centralized FastAPI company API
