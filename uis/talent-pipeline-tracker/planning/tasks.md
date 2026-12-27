@@ -205,19 +205,27 @@ Todas las tareas inician pendientes. Para cada una se llevan tres estados separa
 - [ ] Aprobación de la usuaria
 - **Objetivo:** Aplicar cambios mediante PATCH y reflejarlos sin recarga, tanto en demo como en API real.
 - **Archivo existente:** `app/candidates/[id]/page.tsx`; componente editor separado en `components/candidates/candidate-detail.tsx`.
+- **Archivos afectados por refactorización:** `components/candidates/candidate-detail.tsx` → extraídos `candidate-info.tsx` y `candidate-progress.tsx`.
 - **Dependencias:** TASK-07, TASK-09 y TASK-13. TASK-04 no bloquea implementación.
 - **AC:** AC-07, AC-14 y AC-15.
 - **Verificación:** Payload PATCH oficial, valores internos en request, estados pendiente/error/éxito y vista sincronizada; prueba real solo bajo TASK-04.
 - **Bloqueos:** Contrato TASK-02 para implementar; TASK-04 solo para prueba real.
 - **Implementación completa (ambos modos):**
-  - `candidate-detail.tsx` renombró `demoCandidate` → `savedCandidate`, compartido entre modos.
-  - `saveStatusAndStage()` unificada: ya no tiene guard `if (!isLocalDemo || !candidate)`, envía PATCH en ambos modos.
-  - La sección de progreso (estado/etapa + selector) siempre visible: se eliminó el wrapper `{isLocalDemo && (...)}`.
-  - En demo se muestra el mensaje «Las notas solo están disponibles con la API real.».
-  - En API real se renderiza `<NotesPanel recordId={id} />`.
-- **Comprobaciones realizadas:** TypeScript (`npx tsc --noEmit`), ESLint (`npm run lint`) y `npm run build` pasan. Carga HTTP local de detalle demo con controles visibles y mensaje de notas condicional.
-- **Pendiente de verificación:** Probar guardar cambios en el navegador contra el mock y confirmar el payload/log; probar PATCH real contra API cuando se autorice. Verificación y aprobación pendientes.
-- **Estado:** Implementación completada para ambos modos (demo + API real); verificación parcial, pendiente; aprobación pendiente.
+  - `candidate-detail.tsx` (~70 líneas) es ahora orquestador: gestiona RemoteState, savedCandidate, el efecto GET con `active` flag, y renderiza condicionalmente loading/error/detalle. Pasa `handleSaved` a CandidateProgress para sincronizar datos tras PATCH.
+  - `candidate-info.tsx` (~110 líneas, nuevo): presentacional. Recibe `candidate` y `isLocalDemo`. Muestra todos los campos del detalle y la etiqueta de demo.
+  - `candidate-progress.tsx` (~115 líneas, nuevo): gestiona `draftState`, `saveState` y la lógica PATCH. Recibe `candidate`, `onSaved`. Llama a `onSaved(updatedCandidate)` tras PATCH exitoso para sincronizar selectores y datos visibles.
+  - `NotesPanel` sin cambios funcionales (~300 líneas, inalterado).
+- **Protecciones aplicadas:**
+  1. Subárbol de detalle envuelto en `<div key={id}>`. Al cambiar de ID, React desmonta y reinicializa todos los estados de los subcomponentes.
+  2. Efecto GET con patrón `active` flag (se conserva del código original). El cleanup pone `active = false`.
+  3. PATCH pendiente de componente desmontado: CandidateProgress no expone el ID por separado. Si el componente se desmonta durante un `await updateRecord`, React ignora silenciosamente la llamada a `onSaved` en un componente desmontado. El estado `savedCandidate` en CandidateDetail está asociado al ID, por lo que aunque una respuesta tardía llegara, al renderizar se compara `savedCandidate?.id === id`.
+- **Comprobaciones realizadas:** TypeScript (`npx tsc --noEmit`), ESLint (`npm run lint`) y `npm run build` pasan. Carga HTTP local de detalle demo con controles visibles y mensaje de notas condicional. Revisión de diff confirma que solo se extrajo funcionalidad sin cambios en contratos, funcionalidades o estilos.
+- **Pendiente de verificación:**
+  - Probar PATCH en demo: guardar estado/etapa y confirmar que selectores y datos visibles se actualizan.
+  - Probar navegación A → B → A: no debe mostrar datos de la candidatura anterior ni conservar estados.
+  - Probar PATCH pendiente durante navegación: iniciar guardado, navegar a otra candidatura antes de que termine, y confirmar que no hay errores ni actualizaciones incorrectas.
+  - Probar PATCH real contra API cuando se autorice.
+- **Estado:** Implementación completada para ambos modos (demo + API real) con refactorización (extracción de CandidateInfo y CandidateProgress); verificación parcial, pendiente; aprobación pendiente.
 
 ### TASK-15 — Consultar notas en detalle
 
